@@ -1,0 +1,810 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1700px;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.header {
+    background: #217346;
+    color: white;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.head {
+    background: rgba(255, 255, 255, 0.15);
+    border: none;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.2s;
+}
+
+.head:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.file-name {
+    font-weight: 500;
+    margin-left: 20px;
+}
+
+.tabs {
+    display: flex;
+    background: #f0f0f0;
+    border-bottom: 1px solid #ddd;
+}
+
+.tab {
+    padding: 10px 20px;
+    cursor: pointer;
+    background: #e6e6e6;
+    border-right: 1px solid #ddd;
+    transition: background 0.3s;
+    font-size: 14px;
+}
+
+.tab.active {
+    background: white;
+    font-weight: bold;
+    border-bottom: 2px solid #217346;
+}
+
+.tab-content {
+    padding: 15px;
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.ribbon {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(40px, 1fr));
+    gap: 10px;
+    padding: 10px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.ribbon-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+
+.ribbon-item:hover {
+    background: #f0f0f0;
+}
+
+.ribbon-icon {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.ribbon-text {
+    font-size: 12px;
+    text-align: center;
+}
+
+.formula-bar {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background: #f3f3f3;
+    border-bottom: 1px solid #ddd;
+}
+
+.name-box {
+    width: 60px;
+    padding: 5px;
+    margin-right: 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    text-align: center;
+    font-style: italic;
+    color: #555;
+    font-weight: 500;
+    background: white;
+}
+
+.formula-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    font-family: monospace;
+    font-size: 14px;
+}
+
+.formula-input:focus {
+    outline: none;
+    border-color: #217346;
+}
+
+.sheet{
+    overflow: auto;
+    position: relative;
+    max-height: 60vh;
+}
+
+.sheet-container {
+    position: relative;
+    padding: 20px 0 0 20px;
+}
+
+.column-headers {
+    display: flex;
+    margin-left: 40px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: white;
+}
+
+.column-header {
+    min-width: 100px;
+    height: 25px;
+    border: 1px solid #c6c6c6;
+    border-bottom: 2px solid #9c9c9c;
+    text-align: center;
+    background: #f0f0f0;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.row-headers {
+    position: absolute;
+    left: 0;
+    top: 25px;
+    margin-left: 20px;
+    margin-top: 20px;
+    z-index: 10;
+    background: white;
+}
+
+.row-header {
+    width: 40px;
+    height: 25px;
+    border: 1px solid #c6c6c6;
+    border-right: 2px solid #9c9c9c;
+    text-align: center;
+    background: #f0f0f0;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.sheet-row {
+    display: flex;
+    margin-left: 40px;
+}
+
+.sheet-cell {
+    width: 100px;
+    height: 25px;
+    border: 1px solid #d6d6d6;
+    padding: 2px 5px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    position: relative;
+}
+
+.sheet-cell:focus {
+    border: 2px solid #217346;
+    padding: 1px 4px;
+    z-index: 5;
+}
+
+.sheet-cell.selected {
+    background-color: rgba(0, 120, 215, 0.3);
+    border: 1px solid #0078d7;
+}
+
+.sheet-cell.range-start {
+    background-color: rgba(0, 120, 215, 0.6);
+    border: 2px solid #0078d7;
+}
+
+.sheet-cell.highlighted {
+    background-color: rgba(33, 115, 70, 0.1);
+}
+
+.sheet-container {
+    padding-bottom: 40px;
+}
+
+.sheet-tabs {
+    display: flex;
+    background: #f0f0f0;
+    padding: 5px 15px;
+    border-top: 1px solid #ddd;
+    align-items: center;
+}
+
+.sheet-tab {
+    padding: 5px 15px;
+    background: #e6e6e6;
+    border: 1px solid #ccc;
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    margin-right: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    min-width: 80px;
+    text-align: center;
+}
+
+.sheet-tab.active {
+    background: white;
+    border-bottom: 1px solid white;
+    margin-bottom: -1px;
+    font-weight: 500;
+}
+
+.sheet-tab.add-sheet {
+    background: transparent;
+    border: 1px dashed #ccc;
+    min-width: 30px;
+    font-size: 16px;
+}
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 15px;
+    background: #f0f0f0;
+    border-top: 1px solid #ddd;
+    color: #555;
+    font-size: 12px;
+}
+
+.context-menu {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: none;
+}
+
+.context-item {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.context-item:hover {
+    background: #f0f0f0;
+}
+
+.context-separator {
+    height: 1px;
+    background: #eee;
+    margin: 4px 0;
+}
+
+.cell-formula {
+    color: #217346;
+    font-style: italic;
+}
+
+/* Модальные окна */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 400px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: #217346;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-body {
+    margin-bottom: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: #217346;
+    color: white;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.workbook-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.workbook-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.workbook-item:hover {
+    background: #f9f9f9;
+}
+
+.workbook-item:last-child {
+    border-bottom: none;
+}
+/* Добавляем стили для подсказок формул */
+.formula-suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+}
+
+.formula-suggestion {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.formula-suggestion:hover {
+    background: #f0f0f0;
+}
+
+/* Стиль для выделения диапазона */
+.sheet-cell.range-highlight {
+    background-color: rgba(33, 115, 70, 0.2);
+    border: 2px dashed #217346;
+}
+
+/* Дополнительные стили для модальных окон */
+.workbook-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.workbook-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.workbook-item:hover {
+    background: #f9f9f9;
+}
+
+.workbook-item.selected {
+    background: #e3f2fd;
+}
+
+.workbook-item:last-child {
+    border-bottom: none;
+}
+
+/* Стили для диаграмм */
+.chart-container {
+    margin: 20px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    position: relative;
+    display: inline-block;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.chart-container canvas {
+    display: block;
+}
+
+/* Стили для изображений в таблице */
+.sheet-image {
+    position: absolute;
+    z-index: 10;
+    max-width: 200px;
+    max-height: 150px;
+}
+
+/* Стили для контекстного меню */
+.context-item[data-action="merge"],
+.context-item[data-action="split"] {
+    border-top: 1px solid #eee;
+    margin-top: 5px;
+    padding-top: 5px;
+}
+
+/* Улучшенные стили для формул */
+.formula-suggestions {
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    max-height: 150px;
+    overflow-y: auto;
+    z-index: 1000;
+    display: none;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.formula-suggestion {
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.formula-suggestion:hover {
+    background: #f0f0f0;
+}
+
+/* Стили для модальных окон */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    min-width: 400px;
+    max-width: 90%;
+    max-height: 90%;
+    overflow-y: auto;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: #217346;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+}
+
+.modal-body {
+    margin-bottom: 15px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.form-input {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #217346;
+}
+
+.btn {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-primary {
+    background: #217346;
+    color: white;
+}
+
+.btn-secondary {
+    background: #f0f0f0;
+    color: #333;
+}
+
+.workbook-list {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    margin-top: 10px;
+}
+
+.workbook-item {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.workbook-item:hover {
+    background: #f9f9f9;
+}
+
+.workbook-item.selected {
+    background: #e3f2fd;
+}
+
+.workbook-item:last-child {
+    border-bottom: none;
+}
+
+/* Стиль для выделения диапазона */
+.sheet-cell.range-highlight {
+    background-color: rgba(33, 115, 70, 0.2);
+    border: 2px dashed #217346;
+}
+
+.color-picker-container {
+    display: none;
+    position: absolute;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    padding: 15px;
+    z-index: 1000;
+    margin-top: 5px;
+}
+
+.color-input {
+    width: 100%;
+    height: 40px;
+    border: 2px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.apply-btn {
+    width: 100%;
+    padding: 8px;
+    margin-top: 10px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.spreadsheet {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.spreadsheet td {
+    border: 1px solid #d0d0d0;
+    padding: 10px;
+    min-width: 100px;
+    height: 40px;
+    background-color: white;
+    cursor: pointer;
+}
+
+.selected {
+    outline: 2px solid #2c75ff;
+}
+.sheet-cell {
+    /* базовые стили ячеек */
+    border: 1px solid #ccc;
+    padding: 2px;
+    min-width: 100px;
+    height: 25px;
+    box-sizing: border-box;
+}
+
+/* Стили для вкладок листов */
+.sheet-tab {
+    display: flex;
+    align-items: center;
+    padding: 5px 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.sheet-tab .sheet-actions {
+    display: none;
+    margin-left: 5px;
+}
+
+.sheet-tab:hover .sheet-actions {
+    display: flex;
+}
+
+.sheet-tab .sheet-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    padding: 2px;
+    margin: 0 2px;
+    color: #666;
+}
+
+.sheet-tab .sheet-actions button:hover {
+    color: #333;
+    background: #ddd;
+    border-radius: 3px;
+}
+.images-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.image-item {
+    position: absolute;
+    border: 1px dashed #ccc;
+    pointer-events: auto;
+    cursor: move;
+    z-index: 1000;
+}
+
+.image-item img {
+    max-width: 200px;
+    max-height: 150px;
+    display: block;
+}
+
+.image-item .close-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: #ff4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1;
+}
